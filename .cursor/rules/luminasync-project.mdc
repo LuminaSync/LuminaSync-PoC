@@ -1,0 +1,29 @@
+---
+description: Visão global LuminaSync, restrições e fases do projeto
+alwaysApply: true
+---
+
+# LuminaSync — Projeto
+
+Alternativa leve ao vibranceGUI: perfis de cor por `.exe` em foco no Windows 11.
+
+## Restrições
+
+- Motor: Python 3.11+, **stdlib + ctypes** no hot path; **sem** psutil/WMI no loop de 1s.
+- NVIDIA desktop, Python 64-bit, `nvapi64.dll`.
+- Sempre restaurar cores do baseline capturado na inicialização ao parar o engine ou sair do jogo.
+- Não implementar GUI em `core/`; tray/UI são fases futuras (ver `docs/ROADMAP.md`).
+
+## Documentação obrigatória antes de mudanças grandes
+
+- `docs/ARCHITECTURE.md`
+- `docs/POC_FINDINGS.md`
+- `AGENTS.md`
+
+## PoCs
+
+Scripts históricos em `scripts/`; lógica de produção em `core/bindings/`.
+
+## Idioma
+
+Respostas e documentação em português quando o usuário escrever em PT.

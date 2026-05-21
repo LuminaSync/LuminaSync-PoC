@@ -1,0 +1,32 @@
+---
+description: Padrões Python do pacote core LuminaSync
+globs: core/**/*.py
+alwaysApply: false
+---
+
+# Core LuminaSync
+
+## NVAPI
+
+- Uma sessão `NvApiDisplaySession` por `WindowsDisplayManager`; abrir no `__init__`, fechar em `shutdown()`.
+- Nunca chamar Initialize/Unload a cada tick do engine.
+
+## GDI
+
+- Usar `CreateDCW` com device do monitor primário; não `GetDC(NULL)` no Win11.
+- `restore_defaults()` reaplica `DesktopBaseline.gamma_ramp` capturada na init.
+
+## Engine
+
+- Só aplicar perfil ou restore quando `foreground_exe` **mudar**.
+- Lookup de perfil case-insensitive no nome do `.exe`.
+
+## Erros
+
+- Falha em vibrance não deve impedir restore de gamma.
+- Logar exceções; não engolir erros de restore no shutdown.
+
+## Tipos
+
+- Perfis: `ColorProfile` em `core/models.py`.
+- Unidades JSON: vibrance 0–100%, brightness/contrast em % offset, gamma absoluto.
